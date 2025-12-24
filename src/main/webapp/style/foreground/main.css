@@ -1,0 +1,309 @@
+a:hover {
+    text-decoration: none;
+}
+
+.topBox {
+    background-color: #e1251b;
+    height: 30px;
+    line-height: 30px;
+}
+
+
+.topBox .pull-right {
+    margin-right: 20px;
+    color: white;
+}
+
+.topBox .pull-right .topList li {
+    list-style-type: none;
+    float: left;
+    margin-left: 20px;
+}
+
+.topBox a {
+    color: white;
+    font-size: 10px;
+}
+
+.topBox a:hover {
+    color: yellow;
+}
+
+/* Ensure dropdown links in the top navigation are white */
+.topBox .topList li.dropdown a.dropdown-toggle {
+    color: white !important;
+    text-decoration: none;
+}
+
+/* Also ensure the welcome text is white */
+.topBox ul.topList li {
+    color: white !important;
+}
+
+.logoBox {
+    color: orangered;
+    font-family: "Microsoft YaHei", Arial, Helvetica, sans-serif, "SimSun";
+}
+
+.searchBox {
+    margin-top: 5%;
+}
+
+.searchBox form {
+    border-radius: 24px;
+    border-width: 2px;
+    width: 90%;
+    height: 40px;
+    border-color: #e1251b;
+    border-style: solid;
+    display: flex;
+    align-items: center;
+}
+
+.searchBox form .form-group {
+    width: 100%;
+    margin-bottom: 0;
+}
+
+.searchBox form .row {
+    width: 100%;
+    margin: 0;
+    display: flex;
+}
+
+.searchBox form input {
+    border: none;
+    border-radius: 24px 0 0 24px;
+    height: 40px;
+    padding: 0 15px;
+    flex: 1;
+    font-size: 14px;
+    outline: none;
+}
+
+.searchBox form .col-md-9 {
+    padding: 0;
+    flex: 1;
+}
+
+.searchBox form .col-md-3 {
+    padding: 0;
+    width: auto;
+}
+
+.searchBox form .searchBtn {
+    height: 40px;
+    min-width: 80px;
+    border: none;
+    border-radius: 0 24px 24px 0;
+    background-color: #e1251b;
+    color: white;
+    margin: 0;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.searchBox form .searchBtn:hover {
+    background-color: #c81e17;
+}
+
+.searchBox .list-inline {
+    margin-top: 5px;
+}
+
+.searchBox .list-inline li {
+    color: gray;
+}
+
+.searchBox .list-inline a {
+    color: gray;
+}
+
+.searchBox .list-inline a:hover {
+    color: orangered;
+}
+
+.cartBox {
+    height: 40px;
+    line-height: 40px;
+    margin-top: 15%;
+    border-radius: 4px;
+    border: none;
+    text-align: center;
+    text-decoration: none;
+    color: white;
+    background-color: #e1251b;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 10px;
+}
+
+.cartBox:hover {
+    background-color: #c81e17;
+    text-decoration: none;
+    transform: translateY(-2px);
+}
+
+
+
+.productTypeBox {
+    height: 500px;
+    background-color: orangered;
+    box-shadow: 6px 4px 5px gray;
+    text-align: center;
+}
+
+.productTypeBox ul {
+    padding-top: 60px;
+}
+
+.productTypeBox ul li {
+    height: 40px;
+    line-height: 40px;
+}
+
+.productTypeBox li a {
+    font-size: 16px; /* 调整字体大小，更适合白色背景 */
+    color: #333333; /* 文字改为深灰色，与白色背景形成对比 */
+    text-decoration: none; /* 去掉下划线 */
+    display: block; /* 让整行都能点击 */
+    padding-left: 20px; /* 文本缩进，更美观 */
+}
+
+.productTypeBox li a img {
+    margin-right: 5px;
+}
+
+.productTypeBox ul li a {
+    width: 100%;
+    display: block;
+}
+
+@-webkit-keyframes fadeInRight {
+    0% {
+        opacity: 0;
+        -webkit-transform: translateX(20px);
+    }
+    100% {
+        opacity: 1;
+        -webkit-transform: translateX(0);
+    }
+}
+
+.productTypeBox ul li a:hover {
+    background-color: rgba(43, 43, 43, 0.1); /* 背景轻微变灰，提供反馈但不突兀 */
+    text-decoration: none;
+    color: orangered; /* 文字变为橙色，增强交互反馈 */
+}
+
+.showBox {
+    background-color: rgba(240, 240, 240, 0.6);
+    box-shadow: 6px 4px 5px gray;
+    border-top-style: solid;
+    border-top-color: lightgray;
+    border-top-width: 1px;
+    border-left-style: solid;
+    border-left-color: lightgray;
+    border-left-width: 1px;
+    text-align: center;
+    overflow-y: scroll;
+}
+
+.showBox .showList {
+    padding-top: 20px;
+}
+
+.showBox .showItem .showTitle {
+    font-size: 15px;
+    text-align: left;
+    margin-left: 2%;
+}
+
+.showBox .showList .showItem {
+    padding-top: 20px;
+}
+
+.showBox .showList .showItem .showSparator {
+    width: 60%;
+    height: 1px;
+    background-color: rgba(80, 80, 80, 0.6);
+}
+
+.showBox .showList .showItem .table {
+    width: 60%;
+}
+
+.showBox .showList .showItem .table a {
+    color: grey;
+    font-size: 10px;
+    text-decoration: none;
+}
+
+.showBox .showList .showItem .table a:hover {
+    color: orangered;
+}
+
+.bottomFuncBox {
+    margin-top: 20px;
+}
+
+.bottomFuncBox ul li {
+    padding: 0;
+    height: 50px;
+    width: 20%;
+    margin-left: 2%;
+    line-height: 50px;
+    background-color: rgb(117, 106, 104);
+    text-align: center;
+}
+
+.bottomFuncBox ul li a {
+    color: white;
+    width: 100%;
+    font-size: 15px;
+    display: block;
+    text-decoration: none;
+}
+
+.bottomFuncBox ul li a:hover {
+    background-color: orangered;
+}
+
+.footer-content {
+    margin-top: 100px;
+    text-align: center;
+}
+
+.footer-content a {
+    color: gray;
+}
+
+/* Tooltip styles for bottom navigation */
+.mp_tooltip {
+    position: absolute;
+    left: -121px; /* Initial hidden position */
+    visibility: hidden;
+    white-space: nowrap; /* Prevent text wrapping */
+    padding: 8px 16px;
+    background-color: rgba(0, 0, 0, 0.8);
+    color: #fff;
+    font-size: 14px;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    z-index: 9999; /* Ensure it's above other elements */
+    line-height: 1.5;
+}
+
+/* Category list items fix */
+@media (min-width: 1025px) and (max-width: 1259px) {
+    .category-content .category-list li {
+        height: 45px !important; /* Increase height to prevent text overlap */
+    }
+    .category-content .b-category-name {
+        line-height: 45px !important; /* Center text vertically */
+    }
+}

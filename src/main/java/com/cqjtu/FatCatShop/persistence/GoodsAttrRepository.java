@@ -1,0 +1,17 @@
+package com.cqjtu.FatCatShop.persistence;
+
+import com.cqjtu.FatCatShop.domain.Goods;
+import com.cqjtu.FatCatShop.domain.GoodsAttr;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+/**
+ * GoodsAttrRepository
+ *
+ * @author suwen
+ */
+public interface GoodsAttrRepository extends JpaRepository<GoodsAttr, Integer> {
+
+  void deleteAllByGoods(Goods goods);
+
+  GoodsAttr findByNameAndValue(String name, String value);
+}

@@ -1,0 +1,308 @@
+/* Modern Button Styles for FatCatShopLife */
+
+/* Base button styles */
+button, input[type="submit"], input[type="button"], .btn, .searchBtn {
+  display: inline-block;
+  padding: 12px 24px;
+  margin: 5px;
+  font-size: 16px;
+  font-weight: 500;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  vertical-align: middle;
+  user-select: none;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  outline: none;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Primary button style */
+.btn-primary, .primary-btn, .searchBtn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+}
+
+.btn-primary:hover, .primary-btn:hover, .searchBtn:hover {
+  background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.btn-primary:active, .primary-btn:active, .searchBtn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Secondary button style */
+.btn-secondary, .secondary-btn {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  color: white;
+  border: none;
+}
+
+.btn-secondary:hover, .secondary-btn:hover {
+  background: linear-gradient(135deg, #e083ea 0%, #e5475c 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(245, 87, 108, 0.3);
+}
+
+/* Success button style */
+.btn-success, .success-btn {
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  color: white;
+  border: none;
+}
+
+.btn-success:hover, .success-btn:hover {
+  background: linear-gradient(135deg, #3e9cfd 0%, #00d9e9 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(79, 172, 254, 0.3);
+}
+
+/* Danger button style */
+.btn-danger, .danger-btn {
+  background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+  color: white;
+  border: none;
+}
+
+.btn-danger:hover, .danger-btn:hover {
+  background: linear-gradient(135deg, #f9608a 0%, #fde030 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(250, 112, 154, 0.3);
+}
+
+/* Warning button style */
+.btn-warning, .warning-btn {
+  background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+  color: #333;
+  border: none;
+}
+
+.btn-warning:hover, .warning-btn:hover {
+  background: linear-gradient(135deg, #ffe8c5 0%, #fba68f 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(252, 182, 159, 0.3);
+}
+
+/* Info button style */
+.btn-info, .info-btn {
+  background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+  color: #333;
+  border: none;
+}
+
+.btn-info:hover, .info-btn:hover {
+  background: linear-gradient(135deg, #9ed8da 0%, #fdc6d3 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(168, 237, 234, 0.3);
+}
+
+/* Outline button style */
+.btn-outline {
+  background: transparent;
+  color: #667eea;
+  border: 2px solid #667eea;
+}
+
+.btn-outline:hover {
+  background: #667eea;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+/* Ghost button style */
+.btn-ghost {
+  background: transparent;
+  color: #667eea;
+  border: 2px solid transparent;
+}
+
+.btn-ghost:hover {
+  background: rgba(102, 126, 234, 0.1);
+  color: #5a6fd8;
+  transform: translateY(-2px);
+}
+
+/* Large button */
+.btn-lg {
+  padding: 15px 30px;
+  font-size: 18px;
+}
+
+/* Small button */
+.btn-sm {
+  padding: 8px 16px;
+  font-size: 14px;
+}
+
+/* Block button */
+.btn-block {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+}
+
+/* Disabled button */
+.btn:disabled, .btn.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Animated button effect */
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.btn:active::before {
+  width: 300px;
+  height: 300px;
+}
+
+.btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.3);
+}
+
+/* Ripple effect */
+.btn-ripple {
+  position: relative;
+  overflow: hidden;
+  transform: translateZ(0);
+}
+
+.btn-ripple::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.5);
+  opacity: 0;
+  border-radius: 100%;
+  transform: scale(1, 1) translate(-50%);
+  transform-origin: 50% 50%;
+}
+
+.btn-ripple:active::after {
+  animation: ripple 1s ease-out;
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(0, 0);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(50, 50);
+    opacity: 0;
+  }
+}
+
+/* Rounded button */
+.btn-rounded {
+  border-radius: 50px;
+}
+
+/* Pill button */
+.btn-pill {
+  border-radius: 9999px;
+  padding-left: 30px;
+  padding-right: 30px;
+}
+
+/* Shadow button */
+.btn-shadow {
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn-shadow:hover {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* Glow button */
+.btn-glow {
+  box-shadow: 0 0 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-glow:hover {
+  box-shadow: 0 0 25px rgba(102, 126, 234, 0.6);
+}
+
+/* Specific style for search button */
+.searchBtn {
+  background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.searchBtn:hover {
+  background: linear-gradient(135deg, #ff5252, #ff6348);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+}
+
+/* Button group styles */
+.btn-group {
+  display: inline-flex;
+  align-items: center;
+}
+
+.btn-group > .btn {
+  flex: 1;
+}
+
+.btn-group > .btn:not(:first-child) {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.btn-group > .btn:not(:last-child) {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+/* Animation on hover */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.btn-animated {
+  animation: pulse 2s infinite;
+}
+
+.btn-animated:hover {
+  animation: none;
+}

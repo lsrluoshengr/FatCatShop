@@ -1,0 +1,101 @@
+/* Custom CSS to fix scrollbar and layout issues */
+
+/* Remove protruding scrollbar from showBox */
+.showBox {
+    overflow-y: auto; /* Change from scroll to auto to only show scrollbar when needed */
+}
+
+/* Optional: Customize scrollbar appearance to be less protruding */
+.showBox::-webkit-scrollbar {
+    width: 8px; /* Reduce scrollbar width */
+}
+
+.showBox::-webkit-scrollbar-track {
+    background: transparent; /* Make track transparent */
+}
+
+.showBox::-webkit-scrollbar-thumb {
+    background: rgba(155, 155, 155, 0.4); /* Less prominent thumb */
+    border-radius: 4px;
+}
+
+.showBox::-webkit-scrollbar-thumb:hover {
+    background: rgba(155, 155, 155, 0.6); /* Slightly more opaque on hover */
+}
+
+/* General layout fixes to make content fill the page */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden; /* Prevent horizontal scrollbar on the whole page */
+}
+
+/* Make content area fill available space */
+.container {
+    min-height: calc(100vh - 200px); /* Adjust 200px based on header/footer height */
+}
+
+/* If there are specific sections that need to fill space */
+.content-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - 200px); /* Adjust based on your header/footer heights */
+}
+
+/* Adjust any fixed elements to not overlap content */
+.main-content {
+    margin: 0;
+    padding: 20px;
+    flex: 1;
+}
+
+/* Handle specific layouts that might have overflow issues */
+.row {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.col-md-*, .col-lg-*, .col-sm-* {
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+/* Override any fixed positioning that might cause scrolling issues */
+.fixed-element {
+    position: fixed;
+    /* Make sure fixed elements don't cause overflow */
+}
+
+/* Adjust modal or popup containers to fit better */
+.modal-dialog {
+    margin: 10px;
+    width: calc(100% - 20px);
+    max-width: calc(100% - 20px);
+}
+
+/* Handle table containers that might cause horizontal scroll */
+.table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Adjust images to be responsive without causing overflow */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Make sure forms don't cause overflow */
+.form-control {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* For any specific elements that have hardcoded dimensions causing overflow */
+.fit-content {
+    max-width: 100%;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+}
