@@ -160,7 +160,7 @@ public class ProductController {
   }
 
   /** 添加商品 */
-  private Goods newProduct(Goods goods, int categoryId) {
+  private Goods newProduct(Goods goods, Integer categoryId) {
     Goods good;
     if (goods.getGoodsId() == 0) {
       good = new Goods();
@@ -171,9 +171,16 @@ public class ProductController {
       good = goodsService.getGoodsById(goods.getGoodsId());
     }
     good.setWeight(goods.getWeight());
-    Category category = new Category();
-    category.setCategoryId(categoryId);
-    good.setCategory(category);
+
+    // Set category only if categoryId is not null
+    if (categoryId != null) {
+      Category category = new Category();
+      category.setCategoryId(categoryId);
+      good.setCategory(category);
+    } else {
+      good.setCategory(null);
+    }
+
     good.setUnitPrice(goods.getUnitPrice());
     good.setUnit(goods.getUnit());
     good.setName(goods.getName());

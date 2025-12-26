@@ -4,26 +4,18 @@
 <html>
 
 <head lang="en">
-    <meta charset="UTF-8">
-    <title>登录</title>
+    <%@ include file="../common_head.jspf" %>
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="format-detection" content="telephone=no">
     <meta name="renderer" content="webkit">
     <meta http-equiv="Cache-Control" content="no-siteapp"/>
-    <script src="../../../js/jquery-3.2.1.js"></script>
-    <script src="../../../js/foreground/user.js"></script>
+    <title>登录</title>
 
-    <link rel="icon" href="../../../img/FatCatShop.jpg" type="image/x-icon"/>
-    <script type="text/javascript" src="../../../js/foreground/user.js"></script>
-    <link rel="stylesheet" href="../../../style/foreground/user.css">
-    <link rel="stylesheet" href="../../../style/bootstrap.css">
-    <link rel="stylesheet" href="../../../style/foreground/main.css">
-    <link rel="stylesheet" href="../../../css/button-styles.css">
+    <script src="/js/foreground/user.js"></script>
 
-    <link rel="stylesheet" href="../../../AmazeUI-2.4.2/assets/css/amazeui.css"/>
-    <link href="../../../style/foreground/dlstyle.css" rel="stylesheet" type="text/css">
+    <link rel="stylesheet" href="/style/foreground/user.css">
+    <link rel="stylesheet" href="/css/button-styles.css">
+    <link href="/style/foreground/dlstyle.css" rel="stylesheet" type="text/css">
     <script type="text/javascript">
         function login() {
             $("#rempsw")[0].checked = $("#rempsw1")[0].checked
@@ -38,38 +30,7 @@
     <%="<script>alert('" + request.getAttribute("loginFail") + "')</script>"%>
     <%request.removeAttribute("loginFail");%>
 </c:if>
-<header>
-    <div class="topBox">
-        <div class="pull-right">
-            <ul class="topList">
-                <li>
-                    <c:if test="${sessionScope.customer==null}">
-                        <a href="/page/foreground/user/Login.jsp">登录</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="/page/foreground/user/Register.jsp">注册</a>
-                    </c:if>
-                    <c:if test="${sessionScope.customer!=null}">
-                        欢迎,<a href="/page/foreground/user/UserCenter.jsp">${sessionScope.customer.username}</a>
-                    </c:if>
-                </li>
-                <li><a href="/viewOrder">我的订单</a></li>
-                <li class="dropdown"><a href="#" class="dropdown-toggle" data-toggle="dropdown">我的乐鲜
-                    <b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        <li><a href="/viewOrder">待处理订单</a></li>
-                        <li><a href="/page/foreground/user/Collection.jsp">我的关注</a></li>
-                    </ul>
-                </li>
-                <li class="dropdown"><a href="#" class="dropdown-toggle" data-toggle="dropdown">客户服务
-                    <b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        <li><a href="/page/foreground/HelpCenter.jsp">帮助中心</a></li>
-                        <li><a href="/page/foreground/PhoneHelp.jsp">电话客服</a></li>
-                    </ul>
-                </li>
-                <li style="width:50px;"></li>
-            </ul>
-        </div>
-    </div>
-</header>
+<%@ include file="../header.jspf" %>
 <nav>
     <br><br><br><br><br><br>
 </nav>

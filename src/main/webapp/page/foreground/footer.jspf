@@ -1,0 +1,10 @@
+<%@ page contentType="text/html;charset=UTF-8" %>
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <a href="#">关于我们</a> | <a href="#">网站声明</a>
+            <p>版权所有 ©2025</p>
+            <p><b>广东轻工职业技术大学</b>人工智能学院</p>
+        </div>
+    </div>
+</footer>

@@ -47,6 +47,11 @@ header {
   text-decoration: underline;
 }
 
+/* Ensure header links remain white in all pages */
+body header .topBox a {
+  color: white !important;
+}
+
 /* Navigation bar styling */
 .navbar {
   background-color: var(--pinduoduo-white);
@@ -72,19 +77,20 @@ header {
 
 /* Cart box styling */
 .cartBox {
-  background-color: var(--pinduoduo-red);
-  color: white;
-  border: none;
+  background-color: white;
+  color: var(--pinduoduo-text);
+  border: 1px solid var(--pinduoduo-red);
   border-radius: 4px;
   padding: 10px 15px;
   text-align: center;
   font-size: 14px;
   font-weight: bold;
-  transition: background-color 0.3s;
+  transition: all 0.3s;
 }
 
 .cartBox:hover {
-  background-color: var(--pinduoduo-red-dark);
+  background-color: var(--pinduoduo-red);
+  color: white;
   text-decoration: none;
   transform: translateY(-2px);
 }
@@ -128,6 +134,7 @@ header {
   border-radius: 25px;
   margin: 15px 0;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
 }
@@ -142,7 +149,7 @@ header {
   color: var(--pinduoduo-white);
   font-size: 12px;
   margin-right: 15px;
-  text-decoration: underline;
+  text-decoration: none;
 }
 
 /* Product item styling */
@@ -186,6 +193,12 @@ header {
   font-weight: bold;
   font-size: 16px;
   margin: 5px 0;
+}
+
+/* Category name link styling - remove underline */
+.category-info .category-name a,
+.ml-22 {
+  text-decoration: none;
 }
 
 /* Button styling */

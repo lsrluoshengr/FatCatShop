@@ -150,9 +150,9 @@
             </button>
             <div class="form-group">
                 <div class="formControls">
-                    <input style="display: none;" type="text" class="input-text" value="${goods.category.categoryId}"
-                           placeholder="" id="categoryid" name="categoryid"
-                           datatype="*1-16" nullmsg="请选择商品类别">
+                    <input style="display: none;" type="text" class="input-text"
+                           value="<c:if test='${not empty goods.category}'>${goods.category.categoryId}</c:if>"
+                           placeholder="" id="categoryid" name="categoryid">
                     <input style="display:none;" name="goodsId" value="${goods.goodsId}">
                 </div>
                 <div class="col-4"><span class="Validform_checktip"></span></div>

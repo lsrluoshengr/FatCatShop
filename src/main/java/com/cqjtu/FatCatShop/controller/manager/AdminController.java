@@ -43,7 +43,10 @@ public class AdminController {
 
   /** 获取管理员名单 */
   @RequestMapping("/admin_list")
-  public String adminList(ModelMap model, Integer page) {
+  public String adminList(ModelMap model, Integer page, HttpSession session) {
+    if (session.getAttribute("admin") == null) {
+      return "manager/admin/login";
+    }
     page = page == null ? 0 : page;
     Page<Admin> result = adminService.getAdmins(page);
     model.put("list", result.getContent());
@@ -55,6 +58,9 @@ public class AdminController {
   /** 获取管理员信息 */
   @RequestMapping("/admin_info")
   public String adminInfo(ModelMap model, HttpSession session) {
+    if (session.getAttribute("admin") == null) {
+      return "manager/admin/login";
+    }
     Admin admin = (Admin) session.getAttribute("admin");
     model.put("admin", admin);
 
@@ -109,6 +115,12 @@ public class AdminController {
   @ResponseBody
   @AdminControllerLog(description = "添加管理员")
   public Map<String, Object> addAdmin(Admin admin, HttpSession session) {
+    if (session.getAttribute("admin") == null) {
+      HashMap<String, Object> notLoginResult = new HashMap<>(2);
+      notLoginResult.put("status", false);
+      notLoginResult.put("msg", "未登录");
+      return notLoginResult;
+    }
     HashMap<String, Object> result = new HashMap<>(2);
     if (admin.getAdminId() != 0) {
       Admin admin1 = adminService.getAdmin(admin.getAdminId());
@@ -134,7 +146,13 @@ public class AdminController {
   @RequestMapping("/change_status")
   @ResponseBody
   @AdminControllerLog(description = "改变管理员状态")
-  public Map<String, Object> changeStatus(Integer id, Boolean status) {
+  public Map<String, Object> changeStatus(Integer id, Boolean status, HttpSession session) {
+    if (session.getAttribute("admin") == null) {
+      HashMap<String, Object> notLoginResult = new HashMap<>(2);
+      notLoginResult.put("status", false);
+      notLoginResult.put("msg", "未登录");
+      return notLoginResult;
+    }
     boolean success = false;
     Map<String, Object> result = new HashMap<>();
     if (id != null && status != null) {
@@ -153,7 +171,13 @@ public class AdminController {
   @RequestMapping("/delete_admin")
   @ResponseBody
   @AdminControllerLog(description = "删除管理员")
-  public Map<String, Object> deleteGoods(Integer id) {
+  public Map<String, Object> deleteGoods(Integer id, HttpSession session) {
+    if (session.getAttribute("admin") == null) {
+      HashMap<String, Object> notLoginResult = new HashMap<>(2);
+      notLoginResult.put("status", false);
+      notLoginResult.put("msg", "未登录");
+      return notLoginResult;
+    }
     Map<String, Object> result = new HashMap<>();
     if (id != null) {
       adminService.deleteAdmin(id);
@@ -166,7 +190,13 @@ public class AdminController {
   @RequestMapping("/change_pwd")
   @ResponseBody
   @AdminControllerLog(description = "修改密码")
-  public Map<String, Object> changePwd(Integer id, String pwd, String newpwd) {
+  public Map<String, Object> changePwd(Integer id, String pwd, String newpwd, HttpSession session) {
+    if (session.getAttribute("admin") == null) {
+      HashMap<String, Object> notLoginResult = new HashMap<>(2);
+      notLoginResult.put("status", false);
+      notLoginResult.put("msg", "未登录");
+      return notLoginResult;
+    }
     Map<String, Object> result = new HashMap<>();
     result.put("status", false);
     result.put("msg", "修改失败");

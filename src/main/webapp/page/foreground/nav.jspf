@@ -1,0 +1,51 @@
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ page contentType="text/html;charset=UTF-8" %>
+
+<nav>
+    <div class="navbar">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <a class="logoBox" href="/main">
+                        <img src="/img/FatCatShop.jpg" class="img-circle" style="width: 150px;height: 150px;">
+                        <img src="/img/FatCatShoptxt.png" class="img-rounded" style="width: 200px;"/>
+                    </a>
+                </div>
+                <div class="col-md-5">
+                    <div class="searchBox">
+                        <form action="/findGoods" method="post">
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-md-9">
+                                        <input type="text" class="form-control" name="name" placeholder="搜索商品...">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <button type="submit" class="searchBtn">搜索</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                        <ul class="list-inline">
+                            <c:forEach items="${sessionScope.catalogs}" begin="0" end="4" var="catalog">
+                                <li>
+                                    <a href="/viewCategory?categoryId=${catalog.categories[0].categoryId}&pageIndex=1">${catalog.categories[0].name}</a>
+                                </li>
+                                <li>|</li>
+                            </c:forEach>
+                            <li>
+                                <a href="/viewCategory?categoryId=${catalogs[5].categories[0].categoryId}&pageIndex=1">${sessionScope.catalogs[5].categories[0].name}</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <a href="/viewCart">
+                        <div class="cartBox">
+                            <img src="/img/cart.png" style="width: 32px;height: 32px;">&nbsp;&nbsp;<span>我的购物车</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
