@@ -177,6 +177,10 @@ public class GoodsServiceImpl implements GoodsService {
         try {
           fileName = goods.getGoodsId() + "_d_" + (i + 1) + ".jpg";
           File file = new File(request.getServletContext().getRealPath("/img/goodsImg"), fileName);
+          // 确保目录存在
+          if (!file.getParentFile().exists()) {
+            file.getParentFile().mkdirs();
+          }
           pics[i].transferTo(file);
         } catch (Exception e) {
           e.printStackTrace();
@@ -194,6 +198,10 @@ public class GoodsServiceImpl implements GoodsService {
               new File(
                   request.getServletContext().getRealPath("/img/goodsImg"),
                   goods.getGoodsId() + "_b_" + (i + 1) + ".jpg");
+          // 确保目录存在
+          if (!file.getParentFile().exists()) {
+            file.getParentFile().mkdirs();
+          }
           pics[i].transferTo(file);
           PictureUtil.getFixedIcon(file.getPath(), 350, 350, goods.getGoodsId() + "_m_" + (i + 1));
           PictureUtil.getFixedIcon(file.getPath(), 50, 50, goods.getGoodsId() + "_s_" + (i + 1));

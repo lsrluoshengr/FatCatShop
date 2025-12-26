@@ -101,58 +101,75 @@ public class ProductController {
     boolean status = false;
     String msg = "添加失败";
     Goods good = newProduct(goods, categoryid);
-    if (picture.getSize() <= 0 && good.getGoodsId() == 0) {
-      msg = "缺少图片";
-    } else if (picture.getSize() >= 0) {
-      String pictureName = System.currentTimeMillis() + ".jpg";
-      if (picture.getSize() > 0) {
-        try {
-          File file =
-              new File(request.getServletContext().getRealPath("/img/goodsImg"), pictureName);
+
+    try {
+      if (picture.getSize() <= 0 && good.getGoodsId() == 0) {
+        msg = "缺少图片";
+      } else if (picture.getSize() >= 0) {
+        String pictureName = System.currentTimeMillis() + ".jpg";
+        if (picture.getSize() > 0) {
+          File file = new File(request.getServletContext().getRealPath("/img/goodsImg"), pictureName);
+          // 确保目录存在
+          if (!file.getParentFile().exists()) {
+            file.getParentFile().mkdirs();
+          }
+
           picture.transferTo(file);
           good.setImg("../../../img/goodsImg/" + pictureName);
-          status = true;
-        } catch (Exception e) {
-          status = false;
-          e.printStackTrace();
         }
-      } else {
-        status = true;
-      }
-      if (status) {
-        Goods goods1 = goodsService.addGood(good);
-        if (attrname != null) {
-          List<GoodsAttr> attrs = new ArrayList<>();
-          if (attrid != null) {
-            for (int i = 0; i < attrid.length; i++) {
-              if ("".equals(attrname[i]) || "".equals(attrvalue[i])) {
-                goodsAttrService.deleteAttrByAttrId(Integer.parseInt(attrid[i]));
-              } else {
-                GoodsAttr goodsAttr = goodsAttrService.findById(Integer.parseInt(attrid[i]));
-                goodsAttr.setName(attrname[i]);
-                goodsAttr.setValue(attrvalue[i]);
-                goodsAttr.setGoods(goods1);
-                attrs.add(goodsAttr);
+
+        // 确保分类已选择
+        if (categoryid == null) {
+          msg = "请选择商品分类";
+        } else {
+          // 保存商品
+          Goods goods1 = goodsService.addGood(good);
+
+          // 处理属性
+          if (attrname != null) {
+            List<GoodsAttr> attrs = new ArrayList<>();
+            if (attrid != null) {
+              for (int i = 0; i < attrid.length; i++) {
+                if ("".equals(attrname[i]) || "".equals(attrvalue[i])) {
+                  goodsAttrService.deleteAttrByAttrId(Integer.parseInt(attrid[i]));
+                } else {
+                  GoodsAttr goodsAttr = goodsAttrService.findById(Integer.parseInt(attrid[i]));
+                  goodsAttr.setName(attrname[i]);
+                  goodsAttr.setValue(attrvalue[i]);
+                  goodsAttr.setGoods(goods1);
+                  attrs.add(goodsAttr);
+                }
               }
             }
-          }
-          for (int i = attrid == null ? 0 : attrid.length,
-                  l = Math.min(attrname.length, attrvalue.length);
-              i < l;
-              i++) {
-            if (!"".equals(attrname[i]) || !"".equals(attrvalue[i])) {
-              GoodsAttr attr = new GoodsAttr();
-              attr.setName(attrname[i]);
-              attr.setValue(attrvalue[i]);
-              attr.setGoods(goods1);
-              attrs.add(attr);
+
+            for (int i = attrid == null ? 0 : attrid.length,
+                    l = Math.min(attrname.length, attrvalue.length);
+                i < l;
+                i++) {
+              if (!"".equals(attrname[i]) && !"".equals(attrvalue[i])) {
+                GoodsAttr attr = new GoodsAttr();
+                attr.setName(attrname[i]);
+                attr.setValue(attrvalue[i]);
+                attr.setGoods(goods1);
+                attrs.add(attr);
+              }
             }
+
+            goodsAttrService.addAttrs(attrs);
+
+            // 处理图片
+            goodsService.addBigPicture(goods1, bigpic, request);
+            goodsService.addAdPicture(goods1, adpic, request);
           }
-          goodsAttrService.addAttrs(attrs);
-          goodsService.addBigPicture(goods1, bigpic, request);
-          goodsService.addAdPicture(goods1, adpic, request);
+
+          status = true;
+          msg = "添加成功";
         }
       }
+    } catch (Exception e) {
+      status = false;
+      msg = "添加失败：" + e.getMessage();
+      e.printStackTrace();
     }
     result.put("status", status);
     result.put("msg", msg);

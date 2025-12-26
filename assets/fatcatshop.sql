@@ -11,7 +11,7 @@
  Target Server Version : 80041 (8.0.41)
  File Encoding         : 65001
 
- Date: 24/12/2025 11:15:20
+ Date: 26/12/2025 20:15:03
 */
 
 SET NAMES utf8mb4;
@@ -54,28 +54,48 @@ CREATE TABLE `adminlog`  (
   PRIMARY KEY (`adminlog_id`) USING BTREE,
   INDEX `FK_Relationship_22`(`admin_id` ASC) USING BTREE,
   CONSTRAINT `FK_Relationship_22` FOREIGN KEY (`admin_id`) REFERENCES `admin` (`admin_id`) ON DELETE RESTRICT ON UPDATE RESTRICT
-) ENGINE = InnoDB AUTO_INCREMENT = 18 CHARACTER SET = utf8mb3 COLLATE = utf8mb3_bin COMMENT = '管理员操作日志' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 50 CHARACTER SET = utf8mb3 COLLATE = utf8mb3_bin COMMENT = '管理员操作日志' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of adminlog
 -- ----------------------------
-INSERT INTO `adminlog` VALUES (1, 1, 'com.cqjtu.FatCatShop.controller.manager.CustomreController.records()', '查看用户浏览记录', '2020-07-27 15:01:34');
-INSERT INTO `adminlog` VALUES (2, 1, 'com.cqjtu.FatCatShop.controller.manager.ProductController.newProduct()', '添加商品或修改', '2020-07-27 15:21:47');
-INSERT INTO `adminlog` VALUES (3, 1, 'com.cqjtu.FatCatShop.controller.manager.ProductController.newProduct()', '添加商品或修改', '2020-07-27 15:23:30');
-INSERT INTO `adminlog` VALUES (4, 1, 'com.cqjtu.FatCatShop.controller.manager.ProductController.newProduct()', '添加商品或修改', '2020-07-27 15:25:04');
-INSERT INTO `adminlog` VALUES (5, 1, 'com.cqjtu.FatCatShop.controller.manager.CustomreController.records()', '查看用户浏览记录', '2020-07-27 15:28:23');
-INSERT INTO `adminlog` VALUES (6, 1, 'com.cqjtu.FatCatShop.controller.manager.CustomreController.records()', '查看用户浏览记录', '2020-07-27 15:28:25');
-INSERT INTO `adminlog` VALUES (7, 1, 'com.cqjtu.FatCatShop.controller.manager.AdminController.login()', '登录', '2020-07-27 15:33:50');
-INSERT INTO `adminlog` VALUES (8, 1, 'com.cqjtu.FatCatShop.controller.manager.CustomreController.records()', '查看用户浏览记录', '2020-07-27 15:34:04');
-INSERT INTO `adminlog` VALUES (9, 1, 'com.cqjtu.FatCatShop.controller.manager.AdminController.login()', '登录', '2020-07-27 18:18:44');
-INSERT INTO `adminlog` VALUES (10, 1, 'com.cqjtu.FatCatShop.controller.manager.ProductController.newProduct()', '添加商品或修改', '2020-07-27 18:25:53');
-INSERT INTO `adminlog` VALUES (11, 1, 'com.cqjtu.FatCatShop.controller.manager.OrderManagerController.orderDetail()', '查看订单详情', '2025-12-23 19:59:51');
-INSERT INTO `adminlog` VALUES (12, 1, 'com.cqjtu.FatCatShop.controller.manager.OrderManagerController.changeStatus()', '修改订单状态', '2025-12-23 20:51:48');
-INSERT INTO `adminlog` VALUES (13, 1, 'com.cqjtu.FatCatShop.controller.manager.OrderManagerController.changeStatus()', '修改订单状态', '2025-12-23 20:51:49');
-INSERT INTO `adminlog` VALUES (14, 1, 'com.cqjtu.FatCatShop.controller.manager.OrderManagerController.changeStatus()', '修改订单状态', '2025-12-23 20:51:50');
-INSERT INTO `adminlog` VALUES (15, 1, 'com.cqjtu.FatCatShop.controller.manager.OrderManagerController.changeStatus()', '修改订单状态', '2025-12-23 20:51:56');
-INSERT INTO `adminlog` VALUES (16, 1, 'com.cqjtu.FatCatShop.controller.manager.OrderManagerController.changeStatus()', '修改订单状态', '2025-12-23 20:51:58');
-INSERT INTO `adminlog` VALUES (17, 1, 'com.cqjtu.FatCatShop.controller.manager.OrderManagerController.orderDetail()', '查看订单详情', '2025-12-23 20:52:00');
+INSERT INTO `adminlog` VALUES (1, 1, 'com.cqjtu.lexian.controller.manager.CustomreController.records()', '查看用户浏览记录', '2020-07-27 15:01:34');
+INSERT INTO `adminlog` VALUES (2, 1, 'com.cqjtu.lexian.controller.manager.ProductController.newProduct()', '添加商品或修改', '2020-07-27 15:21:47');
+INSERT INTO `adminlog` VALUES (3, 1, 'com.cqjtu.lexian.controller.manager.ProductController.newProduct()', '添加商品或修改', '2020-07-27 15:23:30');
+INSERT INTO `adminlog` VALUES (4, 1, 'com.cqjtu.lexian.controller.manager.ProductController.newProduct()', '添加商品或修改', '2020-07-27 15:25:04');
+INSERT INTO `adminlog` VALUES (5, 1, 'com.cqjtu.lexian.controller.manager.CustomreController.records()', '查看用户浏览记录', '2020-07-27 15:28:23');
+INSERT INTO `adminlog` VALUES (6, 1, 'com.cqjtu.lexian.controller.manager.CustomreController.records()', '查看用户浏览记录', '2020-07-27 15:28:25');
+INSERT INTO `adminlog` VALUES (7, 1, 'com.cqjtu.lexian.controller.manager.AdminController.login()', '登录', '2020-07-27 15:33:50');
+INSERT INTO `adminlog` VALUES (8, 1, 'com.cqjtu.lexian.controller.manager.CustomreController.records()', '查看用户浏览记录', '2020-07-27 15:34:04');
+INSERT INTO `adminlog` VALUES (9, 1, 'com.cqjtu.lexian.controller.manager.AdminController.login()', '登录', '2020-07-27 18:18:44');
+INSERT INTO `adminlog` VALUES (10, 1, 'com.cqjtu.lexian.controller.manager.ProductController.newProduct()', '添加商品或修改', '2020-07-27 18:25:53');
+INSERT INTO `adminlog` VALUES (11, 1, 'com.cqjtu.lexian.controller.manager.OrderManagerController.orderDetail()', '查看订单详情', '2025-12-23 19:59:51');
+INSERT INTO `adminlog` VALUES (12, 1, 'com.cqjtu.lexian.controller.manager.OrderManagerController.changeStatus()', '修改订单状态', '2025-12-23 20:51:48');
+INSERT INTO `adminlog` VALUES (13, 1, 'com.cqjtu.lexian.controller.manager.OrderManagerController.changeStatus()', '修改订单状态', '2025-12-23 20:51:49');
+INSERT INTO `adminlog` VALUES (14, 1, 'com.cqjtu.lexian.controller.manager.OrderManagerController.changeStatus()', '修改订单状态', '2025-12-23 20:51:50');
+INSERT INTO `adminlog` VALUES (15, 1, 'com.cqjtu.lexian.controller.manager.OrderManagerController.changeStatus()', '修改订单状态', '2025-12-23 20:51:56');
+INSERT INTO `adminlog` VALUES (16, 1, 'com.cqjtu.lexian.controller.manager.OrderManagerController.changeStatus()', '修改订单状态', '2025-12-23 20:51:58');
+INSERT INTO `adminlog` VALUES (17, 1, 'com.cqjtu.lexian.controller.manager.OrderManagerController.orderDetail()', '查看订单详情', '2025-12-23 20:52:00');
+INSERT INTO `adminlog` VALUES (21, 1, 'com.cqjtu.FatCatShop.controller.manager.AdminController.login()', '登录', '2025-12-24 19:46:19');
+INSERT INTO `adminlog` VALUES (22, 1, 'com.cqjtu.FatCatShop.controller.manager.AdminController.login()', '登录', '2025-12-26 16:01:36');
+INSERT INTO `adminlog` VALUES (23, 1, 'com.cqjtu.FatCatShop.controller.manager.AdminController.login()', '登录', '2025-12-26 17:16:30');
+INSERT INTO `adminlog` VALUES (25, 1, 'com.cqjtu.FatCatShop.controller.manager.ProductController.newProduct()', '添加商品或修改', '2025-12-26 17:17:01');
+INSERT INTO `adminlog` VALUES (27, 1, 'com.cqjtu.FatCatShop.controller.manager.ProductController.newProduct()', '添加商品或修改', '2025-12-26 17:18:16');
+INSERT INTO `adminlog` VALUES (29, 1, 'com.cqjtu.FatCatShop.controller.manager.ProductController.newProduct()', '添加商品或修改', '2025-12-26 17:18:19');
+INSERT INTO `adminlog` VALUES (30, 1, 'com.cqjtu.FatCatShop.controller.manager.AdminController.login()', '登录', '2025-12-26 17:30:02');
+INSERT INTO `adminlog` VALUES (32, 1, 'com.cqjtu.FatCatShop.controller.manager.ProductController.newProduct()', '添加商品或修改', '2025-12-26 17:30:28');
+INSERT INTO `adminlog` VALUES (33, 1, 'com.cqjtu.FatCatShop.controller.manager.ProductController.newProduct()', '添加商品或修改', '2025-12-26 17:31:07');
+INSERT INTO `adminlog` VALUES (35, 1, 'com.cqjtu.FatCatShop.controller.manager.ProductController.newProduct()', '添加商品或修改', '2025-12-26 17:31:29');
+INSERT INTO `adminlog` VALUES (36, 1, 'com.cqjtu.FatCatShop.controller.manager.AdminController.login()', '登录', '2025-12-26 17:42:01');
+INSERT INTO `adminlog` VALUES (38, 1, 'com.cqjtu.FatCatShop.controller.manager.ProductController.newProduct()', '添加商品或修改', '2025-12-26 17:42:18');
+INSERT INTO `adminlog` VALUES (40, 1, 'com.cqjtu.FatCatShop.controller.manager.ProductController.newProduct()', '添加商品或修改', '2025-12-26 17:42:21');
+INSERT INTO `adminlog` VALUES (41, 1, 'com.cqjtu.FatCatShop.controller.manager.AdminController.login()', '登录', '2025-12-26 17:52:42');
+INSERT INTO `adminlog` VALUES (42, 1, 'com.cqjtu.FatCatShop.controller.manager.ProductController.newProduct()', '添加商品或修改', '2025-12-26 17:53:06');
+INSERT INTO `adminlog` VALUES (43, 1, 'com.cqjtu.FatCatShop.controller.manager.AdminController.login()', '登录', '2025-12-26 18:05:37');
+INSERT INTO `adminlog` VALUES (45, 1, 'com.cqjtu.FatCatShop.controller.manager.ProductController.newProduct()', '添加商品或修改', '2025-12-26 18:06:11');
+INSERT INTO `adminlog` VALUES (47, 1, 'com.cqjtu.FatCatShop.controller.manager.ProductController.newProduct()', '添加商品或修改', '2025-12-26 18:06:17');
+INSERT INTO `adminlog` VALUES (48, 1, 'com.cqjtu.FatCatShop.controller.manager.AdminController.login()', '登录', '2025-12-26 18:14:55');
+INSERT INTO `adminlog` VALUES (49, 1, 'com.cqjtu.FatCatShop.controller.manager.ProductController.newProduct()', '添加商品或修改', '2025-12-26 18:15:25');
 
 -- ----------------------------
 -- Table structure for attention
@@ -112,7 +132,7 @@ CREATE TABLE `browserecord`  (
   INDEX `FK_Relationship_21`(`goods_id` ASC) USING BTREE,
   CONSTRAINT `FK_Relationship_20` FOREIGN KEY (`cus_id`) REFERENCES `customer` (`cus_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
   CONSTRAINT `FK_Relationship_21` FOREIGN KEY (`goods_id`) REFERENCES `goods` (`goods_id`) ON DELETE RESTRICT ON UPDATE RESTRICT
-) ENGINE = InnoDB AUTO_INCREMENT = 189 CHARACTER SET = utf8mb3 COLLATE = utf8mb3_bin COMMENT = '浏览记录' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 198 CHARACTER SET = utf8mb3 COLLATE = utf8mb3_bin COMMENT = '浏览记录' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of browserecord
@@ -257,6 +277,15 @@ INSERT INTO `browserecord` VALUES (185, 2, 6, '2025-12-23 21:09:58');
 INSERT INTO `browserecord` VALUES (186, 2, 7, '2025-12-23 21:10:19');
 INSERT INTO `browserecord` VALUES (187, 2, 1893, '2025-12-23 21:12:59');
 INSERT INTO `browserecord` VALUES (188, 2, 1893, '2025-12-23 21:17:56');
+INSERT INTO `browserecord` VALUES (189, 2, 7, '2025-12-24 12:09:32');
+INSERT INTO `browserecord` VALUES (190, 2, 711, '2025-12-24 12:09:35');
+INSERT INTO `browserecord` VALUES (191, 2, 1881, '2025-12-24 12:09:48');
+INSERT INTO `browserecord` VALUES (192, 2, 2301, '2025-12-24 19:06:26');
+INSERT INTO `browserecord` VALUES (193, 2, 2625, '2025-12-24 20:02:51');
+INSERT INTO `browserecord` VALUES (194, 2, 2265, '2025-12-24 20:03:00');
+INSERT INTO `browserecord` VALUES (195, 2, 591, '2025-12-24 20:03:15');
+INSERT INTO `browserecord` VALUES (196, 2, 376, '2025-12-24 20:03:24');
+INSERT INTO `browserecord` VALUES (197, 2, 561, '2025-12-24 20:04:15');
 
 -- ----------------------------
 -- Table structure for cart
@@ -716,7 +745,7 @@ CREATE TABLE `goods`  (
   PRIMARY KEY (`goods_id`) USING BTREE,
   INDEX `FK_Reference_19`(`category_id` ASC) USING BTREE,
   CONSTRAINT `FK_Reference_19` FOREIGN KEY (`category_id`) REFERENCES `category` (`category_id`) ON DELETE RESTRICT ON UPDATE RESTRICT
-) ENGINE = InnoDB AUTO_INCREMENT = 10012 CHARACTER SET = utf8mb3 COLLATE = utf8mb3_bin COMMENT = '商品信息' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 10013 CHARACTER SET = utf8mb3 COLLATE = utf8mb3_bin COMMENT = '商品信息' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of goods
@@ -2571,6 +2600,7 @@ INSERT INTO `goods` VALUES (3312, 280, 'BeGirl德国进口导管式卫生棉条�
 INSERT INTO `goods` VALUES (3313, 280, '德国强生ob棉条量多型内置式卫生巾导管式卫生棉条', '../../img/goodsImg/3313.jpg', 20, '件', 0, 0.01, '2020-02-06 00:00:00', 100, 0);
 INSERT INTO `goods` VALUES (10010, 101, 'iPhone11 Pro Max苹果11 Pro Max', '../../img/goodsImg/0.jpg', 8999, '台', 0, 1, '2020-02-06 00:00:00', 100, 74);
 INSERT INTO `goods` VALUES (10011, 221, '测试商品名', '../../../img/goodsImg/1595834703171.jpg', 0, '人', 0, 0, '2020-07-27 15:25:03', 0, 0);
+INSERT INTO `goods` VALUES (10012, 37, '西游记', '../../../img/goodsImg/1766744125168.jpg', 1, '本', 0, 1, '2025-12-26 18:15:25', 1, 0);
 
 -- ----------------------------
 -- Table structure for goodsattr
@@ -2583,7 +2613,7 @@ CREATE TABLE `goodsattr`  (
   `value` varchar(50) CHARACTER SET utf8mb3 COLLATE utf8mb3_bin NOT NULL COMMENT '商品参数值',
   PRIMARY KEY (`goodsattr_id`) USING BTREE,
   INDEX `FK_Relationship_3`(`goods_id` ASC) USING BTREE,
-  CONSTRAINT `FK_Relationship_3` FOREIGN KEY (`goods_id`) REFERENCES `goods` (`goods_id`) ON DELETE RESTRICT ON UPDATE RESTRICT
+  CONSTRAINT `FK_GoodsAttr_Goods` FOREIGN KEY (`goods_id`) REFERENCES `goods` (`goods_id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE = InnoDB AUTO_INCREMENT = 42 CHARACTER SET = utf8mb3 COLLATE = utf8mb3_bin COMMENT = '商品属性' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
@@ -2640,7 +2670,7 @@ CREATE TABLE `hibernate_sequence`  (
 -- ----------------------------
 -- Records of hibernate_sequence
 -- ----------------------------
-INSERT INTO `hibernate_sequence` VALUES (21);
+INSERT INTO `hibernate_sequence` VALUES (50);
 
 -- ----------------------------
 -- Table structure for loginlog

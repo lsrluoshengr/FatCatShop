@@ -17,7 +17,7 @@ public class Goods implements Serializable {
 
   @Column(name = "goods_id")
   @Id
-  @GeneratedValue
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
   private int goodsId;
 
   @Column(name = "name")

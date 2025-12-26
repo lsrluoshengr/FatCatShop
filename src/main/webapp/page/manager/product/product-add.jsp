@@ -150,13 +150,27 @@
             </button>
             <div class="form-group">
                 <div class="formControls">
-                    <input style="display: none;" type="text" class="input-text"
-                           value="<c:if test='${not empty goods.category}'>${goods.category.categoryId}</c:if>"
-                           placeholder="" id="categoryid" name="categoryid">
                     <input style="display:none;" name="goodsId" value="${goods.goodsId}">
                 </div>
                 <div class="col-4"><span class="Validform_checktip"></span></div>
             </div>
+            <div class="form-group">
+                <label class="form-label"><span class="c-red">*</span>商品分类：</label>
+                <div class="formControls">
+                    <select name="categoryid" id="categoryid" class="select-box" datatype="*" nullmsg="请选择商品分类">
+                        <option value="">请选择商品分类</option>
+                        <c:forEach items="${catalogList}" var="catalog">
+                            <optgroup label="${catalog.key.name}">
+                                <c:forEach items="${catalog.value}" var="category">
+                                    <option value="${category.categoryId}">${category.name}</option>
+                                </c:forEach>
+                            </optgroup>
+                        </c:forEach>
+                    </select>
+                </div>
+                <div class="col-4"><span class="Validform_checktip"></span></div>
+            </div>
+
             <div class="clearfix cl">
                 <div class="clearfix cl">
                     <div class="Button_operation">
@@ -201,6 +215,7 @@
             "                <input type=\"test\" name='attrvalue' class='input-text attr'  /><br>")
     })
 
+    // 设置默认展开左侧分类树
     $(function () {
         $("#add_picture").fix({
             float: 'left',
@@ -208,7 +223,7 @@
             durationTime: false,
             stylewidth: '220',
             spacingw: 0,
-            spacingh: 260,
+            spacingh: 260
         });
     });
     $(document).ready(function () {
@@ -290,20 +305,7 @@
 
     $("#save").click(function () {
         var valid = $("#form-article-add").Validform({
-            tiptype: 2,
-            ajaxPost: true,
-            callback: function (data) {
-//            if (data.status) {
-//                layer.msg("添加成功", {icon: data.status, time: 1000}, function () {
-//                    location.reload();//刷新页面
-//                });
-//            }
-//            else {
-//                layer.msg(data.msg, {icon: data.status, time: 3000});
-//            }
-            }
-
-
+            tiptype: 2
         });
         if (valid.check()) {
             alert("保存中");
