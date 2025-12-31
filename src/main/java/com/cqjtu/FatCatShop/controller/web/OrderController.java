@@ -216,7 +216,7 @@ public class OrderController {
       method = {RequestMethod.GET})
   public String confirmRec(int orderId, HttpServletRequest request, HttpServletResponse response) {
     orderService.recOrder(orderId);
-    return "redirect:/viewOrder.do";
+    return "redirect:/viewOrder";
   }
 
   /**
